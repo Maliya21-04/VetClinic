@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-frame">
+    <div class="auth-decor-top"></div>
+
+    <div class="auth-left">
+        <div class="auth-logo">
+            <div class="logo-icon-box">🐾</div>
+            ВЕТКЛИНИКА МУРЧАТЕЛИ
+        </div>
+
+        <h1 class="auth-title" style="margin-bottom:20px;">Вход в кабинет</h1>
+
+        <form id="login-form" novalidate>
+            <div class="auth-form-group">
+                <label for="login">Логин</label>
+                <input type="text" id="login" placeholder="Введите логин" autocomplete="username">
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" placeholder="Введите пароль" autocomplete="current-password">
+            </div>
+
+            <p class="form-error" id="form-error"></p>
+
+            <button class="btn-submit">Войти</button>
+        </form>
+
+        <p class="auth-bottom-text">Еще нет аккаунта? <a href="registration.html">Зарегистрироваться</a></p>
+    </div>
+
+
+    <div class="auth-right">
+        <img style="height: 320px;" src="img/user-avatar.svg" alt="Изображения питомца и владельца">
+        <h2 class="auth-quote">Забота о тех,<br>кто рядом</h2>
+    </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

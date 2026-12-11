@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <button class="help-btn"><img src="img/info-icon.svg" alt="Иконка информации"></button>
+        <h1 class="page-title">Пользователи</h1>
+
+        <div class="table-header">
+            <div style="display:flex; gap:10px; align-items:center;">
+                <div class="search-box" style="margin-bottom: 0; width: 300px;">
+                    <input type="text" id="search" placeholder="Поиск по имени, логину или почте">
+                </div>
+                <select id="role-filter" class="form-control" style="width: 180px;">
+                    <option value="">Все роли</option>
+                    <option value="SUPERADMIN">Суперадмин</option>
+                    <option value="ADMIN">Админ</option>
+                    <option value="VET">Врач</option>
+                    <option value="USER">Пользователь</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-primary" id="btn-add">
+                    <img src="img/plus-icon.svg">
+                    Добавить пользователя
+                </button>
+                <button class="btn-light-green" id="btn-edit">
+                    <img src="img/pen-icon.svg">
+                    Изменить
+                </button>
+                <button class="btn-light-red" id="btn-delete">
+                    <img src="img/trashcan-icon.svg">
+                    Удалить
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th data-sort="surname">Пользователь <span class="sort-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></span></th>
+                    <th data-sort="login">Логин <span class="sort-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></span></th>
+                    <th data-sort="birthDate">Дата рождения <span class="sort-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></span></th>
+                    <th data-sort="role">Роль <span class="sort-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></span></th>
+                </tr>
+                </thead>
+                <tbody id="users-body"></tbody>
+            </table>
+            <div class="table-footer-text" id="table-count"></div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 02 / 02</span>
+        </footer>
+    </main>
+</div>
+
+<!-- Окно добавления и изменения -->
+<div class="modal-overlay" id="user-dialog">
+    <div class="modal-window" style="max-width: 580px; padding: 32px;">
+
+        <div class="modal-header">
+            <div class="modal-header-top">
+                <div class="modal-badge">
+                    СУПЕРАДМИН
+                    <div class="modal-badge-line"></div>
+                </div>
+                <button type="button" class="modal-close" id="modal-close-x">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <h2 class="modal-title" id="dialog-title">Добавить пользователя</h2>
+            <p class="modal-subtitle" id="dialog-subtitle">Создайте учётную запись и назначьте роль.</p>
+        </div>
+
+        <form class="modal-form" id="user-form" novalidate>
+            <div class="form-grid">
+                <div class="auth-form-group">
+                    <label for="f-name">Имя</label>
+                    <input type="text" id="f-name" placeholder="Введите имя">
+                </div>
+                <div class="auth-form-group">
+                    <label for="f-surname">Фамилия</label>
+                    <input type="text" id="f-surname" placeholder="Введите фамилию">
+                </div>
+            </div>
+
+            <div class="auth-form-group" id="login-group">
+                <label for="f-login">Логин</label>
+                <input type="text" id="f-login" placeholder="Придумайте логин">
+            </div>
+
+            <div class="auth-form-group" id="password-group">
+                <label for="f-password">Пароль</label>
+                <input type="password" id="f-password" placeholder="Не менее 8 символов">
+            </div>
+
+            <div class="auth-form-group" style="margin-bottom: 24px;">
+                <label>Роль</label>
+                <div class="radio-group">
+                    <label class="radio-btn">
+                        <input type="radio" name="role" value="ADMIN"> Админ
+                    </label>
+                    <label class="radio-btn">
+                        <input type="radio" name="role" value="VET"> Врач
+                    </label>
+                    <label class="radio-btn">
+                        <input type="radio" name="role" value="USER" checked> Пользователь
+                    </label>
+                </div>
+            </div>
+
+            <p class="form-error" id="dialog-error"></p>
+
+            <div class="modal-footer-buttons">
+                <button type="button" class="btn-modal-close" id="dialog-cancel">Отмена</button>
+                <button type="submit" class="btn-submit" style="margin-top: 0; width: auto; padding: 12px 32px;">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/users.js"></script>
+</body>
+</html>

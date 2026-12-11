@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: clinic
+  datasource:
+    url: jdbc:postgresql://localhost:5432/clinic
+    username: postgres
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+jwt:
+  secret: vet-clinic-super-secret-key-change-me-0123456789
+  expiration-ms: 86400000

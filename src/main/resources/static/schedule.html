@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-frame">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon-box">🐾</div>
+            <div class="logo-text">Кабинет<strong>Врач</strong></div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-item"><img src="img/profile-icon-light.svg" alt="Иконка профиля">Профиль</a></li>
+            <li><a href="#" class="nav-item active"><img src="img/book-icon-dark.svg" alt="Иконка записей">Мои записи</a></li>
+            <li><a href="#" class="nav-item"><img src="img/pets-icon.svg" alt="Иконка питомцев">Питомцы</a></li>
+        </ul>
+        <a href="#" class="logout-btn"><img src="img/exit-icon.svg" alt="Иконка записей">Выйти</a>
+    </aside>
+
+    <main class="main-content">
+        <button class="help-btn">
+            <img src="img/info-icon.svg" alt="Иконка информации">
+        </button>
+        <h1 class="page-title">Мои записи</h1>
+
+        <div class="schedule-layout">
+            <!-- Календарь -->
+            <div class="card">
+                <div class="calendar-header">
+                    <div class="calendar-month">Декабрь 2026</div>
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn">
+                            <img src="img/left.svg" alt="Стрелка влево">
+                        </button>
+                        <button class="calendar-nav-btn">
+                            <img src="img/right.svg" alt="Стрелка вправо">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid">
+                    <div class="calendar-day-name">Пн</div>
+                    <div class="calendar-day-name">Вт</div>
+                    <div class="calendar-day-name">Ср</div>
+                    <div class="calendar-day-name">Чт</div>
+                    <div class="calendar-day-name">Пт</div>
+                    <div class="calendar-day-name">Сб</div>
+                    <div class="calendar-day-name">Вс</div>
+
+                    <div class="calendar-cell muted">30</div>
+                    <div class="calendar-cell">1</div>
+                    <div class="calendar-cell">2</div>
+                    <div class="calendar-cell">3</div>
+                    <div class="calendar-cell">4</div>
+                    <div class="calendar-cell">5</div>
+                    <div class="calendar-cell">6</div>
+                    <div class="calendar-cell">7</div>
+                    <div class="calendar-cell">8</div>
+                    <div class="calendar-cell active has-event">9</div>
+                    <div class="calendar-cell has-event">10</div>
+                    <div class="calendar-cell has-event">11</div>
+                    <div class="calendar-cell">12</div>
+                    <div class="calendar-cell">13</div>
+                    <div class="calendar-cell active has-event">14</div>
+                    <div class="calendar-cell">15</div>
+                    <div class="calendar-cell">16</div>
+                    <div class="calendar-cell">17</div>
+                    <div class="calendar-cell">18</div>
+                    <div class="calendar-cell">19</div>
+                    <div class="calendar-cell">20</div>
+                    <div class="calendar-cell">21</div>
+                    <div class="calendar-cell">22</div>
+                    <div class="calendar-cell">23</div>
+                    <div class="calendar-cell">24</div>
+                    <div class="calendar-cell">25</div>
+                    <div class="calendar-cell">26</div>
+                    <div class="calendar-cell">27</div>
+                    <div class="calendar-cell">28</div>
+                    <div class="calendar-cell">29</div>
+                    <div class="calendar-cell">30</div>
+                    <div class="calendar-cell">31</div>
+                    <div class="calendar-cell muted">1</div>
+                    <div class="calendar-cell muted">2</div>
+                    <div class="calendar-cell muted">3</div>
+                </div>
+
+                <div class="calendar-footer">
+                    <span>● Рабочий день врача</span>
+                </div>
+            </div>
+
+            <!-- Список записей -->
+            <div class="card">
+                <span class="badge-green">
+                        <img src="img/schedule-icon.svg" alt="Иконка медицинского бокса">
+                        СР · 9 ДЕКАБРЯ
+                    </span>
+                <h2 class="card-title" style="margin: 10px 0;">Мои записи на день</h2>
+
+                <div class="search-box" style="margin-bottom: 10px;">
+                    <input type="text" placeholder="🔎︎  Поиск по питомцу">
+                </div>
+
+                <div class="appointment-item active">
+                    <div class="appt-time">09:30</div>
+                    <div class="appt-info">
+                        <h4>Мята</h4>
+                        <p>Анна Орлова</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appt-time">10:45</div>
+                    <div class="appt-info">
+                        <h4>Бублик</h4>
+                        <p>Павел Лебедев</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appt-time">12:15</div>
+                    <div class="appt-info">
+                        <h4>Тося</h4>
+                        <p>Елена Сафронова</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 02 / 03</span>
+        </footer>
+    </main>
+</div>
+</body>
+</html>

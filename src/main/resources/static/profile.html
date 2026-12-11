@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <button class="help-btn">
+            <img src="img/info-icon.svg" alt="Иконка информации">
+        </button>
+
+        <h1 class="page-title">Профиль</h1>
+
+        <div class="profile-layout">
+            <div class="card">
+                <h2 class="card-title">Личные данные</h2>
+
+                <form id="profile-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="surname">Фамилия</label>
+                            <input type="text" id="surname" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Пол</label>
+                            <div class="radio-group">
+                                <label class="radio-btn">
+                                    <input type="radio" name="gender" value="MALE"> Мужской
+                                </label>
+                                <label class="radio-btn">
+                                    <input type="radio" name="gender" value="FEMALE"> Женский
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="birth-date">Дата рождения</label>
+                            <input type="date" id="birth-date" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="email">Почта</label>
+                            <input type="email" id="email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                    </div>
+
+                    <p class="form-error" id="form-error"></p>
+                </form>
+
+                <div class="divider"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-danger-outline" id="logout-btn">
+                        <img src="img/exit-icon-red.svg" alt="Иконка выхода">
+                        Выйти из аккаунта
+                    </button>
+                    <button type="submit" form="profile-form" class="btn-save">Сохранить</button>
+                </div>
+            </div>
+
+            <div class="card profile-view">
+                <img src="img/doctor.svg" alt="Аватар" class="profile-avatar" id="profile-avatar">
+                <h2 class="profile-name-large" id="profile-name"></h2>
+                <span class="badge-green">
+                    <img src="img/med-icon.svg" alt="">
+                    <span id="profile-role"></span>
+                </span>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 01 / 03</span>
+        </footer>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

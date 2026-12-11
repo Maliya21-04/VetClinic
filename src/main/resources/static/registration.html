@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-frame">
+    <div class="auth-decor-top"></div>
+
+    <div class="auth-left">
+        <div class="auth-logo">
+            <div class="logo-icon-box">🐾</div>
+            ВЕТКЛИНИКА МУРЧАТЕЛИ
+        </div>
+
+        <h1 class="auth-title">Регистрация</h1>
+
+        <form id="register-form" novalidate>
+            <div class="form-grid">
+                <div class="auth-form-group">
+                    <label for="name">Имя</label>
+                    <input id="name" type="text" placeholder="Анна">
+                </div>
+                <div class="auth-form-group">
+                    <label for="surname">Фамилия</label>
+                    <input id="surname" type="text" placeholder="Орлова">
+                </div>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="login">Логин</label>
+                <input id="login" type="text" placeholder="anna_orlova">
+            </div>
+
+            <div class="auth-form-group">
+                <label for="email">Электронная почта</label>
+                <input type="email" id="email" placeholder="name@example.com">
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">Пароль</label>
+                <input id="password" type="password" placeholder="Не менее 6 символов">
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password2">Повторите пароль</label>
+                <input id="password2" type="password" placeholder="Введите пароль ещё раз">
+            </div>
+
+            <p class="form-error" id="form-error"></p>
+
+            <button type="submit" class="btn-submit">Зарегистрироваться</button>
+        </form>
+
+        <p class="auth-bottom-text">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </div>
+
+    <div class="auth-right">
+        <img style="height: 320px;" src="img/user-avatar.svg" alt="Изображения питомца и владельца">
+        <h2 class="auth-quote">Забота о тех,<br>кто рядом</h2>
+    </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
