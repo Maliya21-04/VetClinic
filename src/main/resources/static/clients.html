@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиенты - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <button class="help-btn"><img src="img/info-icon.svg" alt="Иконка информации"></button>
+        <h1 class="page-title">Клиенты</h1>
+
+        <div class="table-header">
+            <div class="search-box" style="margin-bottom: 0; width: 350px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input type="text" id="search" placeholder="Поиск по имени, логину, телефону или почте">
+            </div>
+            <div class="action-buttons">
+                <button class="btn-primary" id="btn-add">
+                    <img src="img/plus-icon.svg">Добавить клиента</button>
+                <button class="btn-light-green" id="btn-edit">
+                    <img src="img/pen-icon.svg">Изменить</button>
+                <button class="btn-light-red" id="btn-delete">
+                    <img src="img/trashcan-icon.svg">Удалить</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th data-sort="name">Клиент <span class="sort-icon"></span></th>
+                    <th data-sort="login">Логин <span class="sort-icon"></span></th>
+                    <th data-sort="phone">Телефон <span class="sort-icon"></span></th>
+                    <th data-sort="email">Почта <span class="sort-icon"></span></th>
+                </tr>
+                </thead>
+                <tbody id="clients-body"></tbody>
+            </table>
+            <div class="table-footer-text" id="table-count"></div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 05 / 05</span>
+        </footer>
+    </main>
+</div>
+
+<div class="modal-overlay" id="client-dialog">
+    <div class="modal-window" style="max-width: 580px; padding: 32px;">
+        <div class="modal-header">
+            <div class="modal-header-top">
+                <div class="modal-badge">АДМИНИСТРАТОР<div class="modal-badge-line"></div></div>
+                <button type="button" class="modal-close" id="dialog-close-x">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <h2 class="modal-title" id="dialog-title">Добавить клиента</h2>
+            <p class="modal-subtitle" id="dialog-subtitle">Создайте учетную запись клиента.</p>
+        </div>
+
+        <form class="modal-form" id="client-form" novalidate>
+            <div class="form-grid">
+                <div class="auth-form-group">
+                    <label for="c-name">Имя</label>
+                    <input type="text" id="c-name" placeholder="Введите имя">
+                </div>
+                <div class="auth-form-group">
+                    <label for="c-surname">Фамилия</label>
+                    <input type="text" id="c-surname" placeholder="Введите фамилию">
+                </div>
+            </div>
+            <div class="form-grid" id="credentials">
+                <div class="auth-form-group">
+                    <label for="c-login">Логин</label>
+                    <input type="text" id="c-login" placeholder="Придумайте логин">
+                </div>
+                <div class="auth-form-group">
+                    <label for="c-password">Пароль</label>
+                    <input type="password" id="c-password" placeholder="Не менее 8 символов">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="auth-form-group">
+                    <label for="c-phone">Телефон</label>
+                    <input type="tel" id="c-phone" placeholder="Необязательно">
+                </div>
+                <div class="auth-form-group">
+                    <label for="c-email">Почта</label>
+                    <input type="email" id="c-email" placeholder="Необязательно">
+                </div>
+            </div>
+
+            <p class="form-error" id="dialog-error"></p>
+
+            <div class="modal-footer-buttons">
+                <button type="submit" class="btn-submit">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/about.js"></script>
+<script src="js/clients.js"></script>
+</body>
+</html>

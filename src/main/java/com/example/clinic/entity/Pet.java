@@ -1,25 +1,32 @@
 package com.example.clinic.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-import java.time.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
 
 @Entity
+@Table(name = "pet")
 @Getter @Setter @NoArgsConstructor
 public class Pet {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "owner_id")
     private AppUser owner;
 
-    @Column(nullable = false)
     private String name;
 
     private String species;
+
     private String breed;
+
+    @Column(name = "birth_date")
     private LocalDate birthDate;
 
-    @Enumerated(EnumType.STRING)
-    private Gender gender;
+    private String gender;
 }

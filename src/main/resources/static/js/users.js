@@ -9,7 +9,7 @@ const ROLE_CLASS = {
 };
 
 let users = [];
-let selectedId = null;
+let selectedIndex = null;
 let editingId = null;
 let sortBy = 'id';
 let direction = 'asc';
@@ -29,43 +29,17 @@ function formatDate(iso) {
 async function loadUsers() {
     const params = new URLSearchParams({ sortBy, direction });
     const search = byId('search').value.trim();
-    const role = byId('role-filter').value;
     if (search) params.set('search', search);
-    if (role) params.set('role', role);
 
     try {
         const data = await api('/users?' + params.toString());
         users = data.response;
-        if (!users.some((u) => u.id === selectedId)) selectedId = null;
-        renderTable(data.totalCount);
+        selectedIndex = null;
+        renderTable(data.totalCount)
     } catch (err) {
         showToast(err.message);
     }
 }
-
-function renderTable(total) {
-    const body = byId('users-body');
-    if (!users.length) {
-        body.innerHTML = '<tr><td colspan="4">Ничего не найдено</td></tr>';
-    } else {
-        body.innerHTML = users.map((u) => `
-            <tr data-id="${u.id}" class="${u.id === selectedId ? 'active-row' : ''}">
-                <td><strong>${esc(u.name)} ${esc(u.surname)}</strong></td>
-                <td>${esc(u.login)}</td>
-                <td>${formatDate(u.birth_date)}</td>
-                <td><span class="role-badge ${ROLE_CLASS[u.role] || ''}">${ROLE_LABELS[u.role] || ''}</span></td>
-            </tr>`).join('');
-    }
-    byId('table-count').textContent = 'Найдено: ' + total;
-}
-
-byId('users-body').addEventListener('click', (e) => {
-    const row = e.target.closest('tr[data-id]');
-    if (!row) return;
-    selectedId = Number(row.dataset.id);
-    document.querySelectorAll('#users-body tr').forEach((r) => r.classList.remove('active-row'));
-    row.classList.add('active-row');
-});
 
 document.querySelectorAll('th[data-sort]').forEach((th) => {
     th.addEventListener('click', () => {
@@ -81,11 +55,13 @@ byId('search').addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(loadUsers, 300);
 });
-byId('role-filter').addEventListener('change', loadUsers);
 
 function openDialog(user) {
     editingId = user ? user.id : null;
-    byId('dialog-title').textContent = user ? 'Изменение пользователя' : 'Новый пользователь';
+    byId('dialog-title').textContent = user ? 'Изменить пользователя' : 'Добавить пользователя';
+    byId('dialog-subtitle').textContent = user
+        ? 'Измените имя, фамилию или роль.'
+        : 'Создайте учётную запись и назначьте роль.';
     byId('dialog-error').textContent = '';
 
     byId('login-group').classList.toggle('hidden', !!user);
@@ -95,21 +71,45 @@ function openDialog(user) {
     byId('f-surname').value = user ? user.surname : '';
     byId('f-login').value = '';
     byId('f-password').value = '';
-    byId('f-email').value = user ? user.email : '';
-    byId('f-role').value = user ? user.role : 'USER';
-    byId('f-birth').value = user && user.birth_date ? user.birth_date : '';
-    byId('f-gender').value = user && user.gender ? user.gender : '';
-    byId('f-phone').value = user && user.phone ? user.phone : '';
 
-    byId('user-dialog').classList.add('open');
+    const role = user ? user.role : 'USER';
+    document.querySelectorAll('input[name="role"]').forEach((r) => {
+        r.checked = r.value === role;
+    });
+
+    byId('user-dialog').classList.add('active');
 }
 
 function closeDialog() {
-    byId('user-dialog').classList.remove('open');
+    byId('user-dialog').classList.remove('active');
 }
 
+function renderTable(total) {
+    const body = byId('users-body');
+    if (!users.length) {
+        body.innerHTML = '<tr><td colspan="4">Ничего не найдено</td></tr>';
+    } else {
+        body.innerHTML = users.map((u, i) => `
+            <tr data-index="${i}" class="${i === selectedIndex ? 'active-row' : ''}">
+                <td><strong>${esc(u.name)} ${esc(u.surname)}</strong></td>
+                <td>${esc(u.login)}</td>
+                <td>${formatDate(u.birth_date)}</td>
+                <td><span class="role-badge ${ROLE_CLASS[u.role] || ''}">${ROLE_LABELS[u.role] || ''}</span></td>
+            </tr>`).join('');
+    }
+    byId('table-count').textContent = 'Найдено: ' + total;
+}
+
+byId('users-body').addEventListener('click', (e) => {
+    const row = e.target.closest('tr[data-index]');
+    if (!row) return;
+    selectedIndex = Number(row.dataset.index);
+    document.querySelectorAll('#users-body tr').forEach((r) => r.classList.remove('active-row'));
+    row.classList.add('active-row');
+});
+
 function selectedUser() {
-    const user = users.find((u) => u.id === selectedId);
+    const user = selectedIndex === null ? null : users[selectedIndex];
     if (!user) showToast('Сначала выберите пользователя в таблице');
     return user;
 }
@@ -120,6 +120,7 @@ byId('btn-edit').addEventListener('click', () => {
     if (user) openDialog(user);
 });
 byId('dialog-cancel').addEventListener('click', closeDialog);
+byId('modal-close-x').addEventListener('click', closeDialog);
 byId('user-dialog').addEventListener('click', (e) => {
     if (e.target.id === 'user-dialog') closeDialog();
 });
@@ -130,17 +131,13 @@ byId('user-form').addEventListener('submit', async (e) => {
     errorBox.textContent = '';
 
     const v = (id) => byId(id).value.trim();
-    const common = {
-        name: v('f-name'),
-        surname: v('f-surname'),
-        email: v('f-email'),
-        phone: v('f-phone') || null,
-        birth_date: byId('f-birth').value || null,
-        gender: byId('f-gender').value || null
-    };
+    const name = v('f-name');
+    const surname = v('f-surname');
+    const checked = document.querySelector('input[name="role"]:checked');
+    const role = checked ? checked.value : null;
 
-    if (!common.name || !common.surname || !common.email) {
-        errorBox.textContent = 'Имя, фамилия и почта обязательны';
+    if (!name || !surname) {
+        errorBox.textContent = 'Укажите имя и фамилию';
         return;
     }
 
@@ -152,23 +149,29 @@ byId('user-form').addEventListener('submit', async (e) => {
                 errorBox.textContent = 'Логин должен быть не короче 3 символов';
                 return;
             }
-            if (password.length < 8) {
-                errorBox.textContent = 'Пароль должен быть не короче 8 символов';
+            if (password.length < 6) {
+                errorBox.textContent = 'Пароль должен быть не короче 6 символов';
+                return;
+            }
+            if (!role) {
+                errorBox.textContent = 'Выберите роль';
                 return;
             }
             await api('/users', {
                 method: 'POST',
-                body: JSON.stringify({ ...common, login, password, role: byId('f-role').value })
+                body: JSON.stringify({ name, surname, login, password, role })
             });
             showToast('Пользователь добавлен', 'success');
         } else {
             const current = users.find((u) => u.id === editingId);
-            await api('/users/' + editingId, { method: 'PUT', body: JSON.stringify(common) });
-            const newRole = byId('f-role').value;
-            if (current && current.role !== newRole) {
+            await api('/users/' + editingId, {
+                method: 'PUT',
+                body: JSON.stringify({ name, surname })
+            });
+            if (role && current && current.role !== role) {
                 await api('/users/' + editingId + '/role', {
                     method: 'PATCH',
-                    body: JSON.stringify({ role: newRole })
+                    body: JSON.stringify({ role })
                 });
             }
             showToast('Изменения сохранены', 'success');
@@ -187,7 +190,7 @@ byId('btn-delete').addEventListener('click', async () => {
 
     try {
         await api('/users/' + user.id, { method: 'DELETE' });
-        selectedId = null;
+        selectedIndex = null;
         showToast('Пользователь удалён', 'success');
         loadUsers();
     } catch (err) {

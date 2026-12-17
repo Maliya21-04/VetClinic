@@ -46,21 +46,21 @@ public class UserService {
         if (repository.existsByLogin(r.getLogin())) {
             throw new LoginAlreadyExistsException("Такой логин уже занят");
         }
-        if (repository.existsByEmail(r.getEmail())) {
+        String email = (r.getEmail() == null || r.getEmail().isBlank()) ? null : r.getEmail().trim();
+        if (email != null && repository.existsByEmail(email)) {
             throw new LoginAlreadyExistsException("Такая почта уже используется");
         }
         AppUser u = mapper.toEntity(r);
+        u.setEmail(email);
         u.setPassword(passwordEncoder.encode(r.getPassword()));
         return mapper.toResponse(repository.save(u));
     }
 
     @Transactional
-    public UserResponse update(Long id, UserUpdateRequest r) {
+    public UserResponse updateByAdmin(Long id, UserAdminUpdateRequest r) {
         AppUser u = find(id);
-        if (!u.getEmail().equalsIgnoreCase(r.getEmail()) && repository.existsByEmail(r.getEmail())) {
-            throw new LoginAlreadyExistsException("Такая почта уже используется");
-        }
-        mapper.updateEntity(u, r);
+        u.setName(r.getName());
+        u.setSurname(r.getSurname());
         return mapper.toResponse(repository.save(u));
     }
 
@@ -100,6 +100,10 @@ public class UserService {
     public UserResponse updateByLogin(String login, UserUpdateRequest r) {
         AppUser u = findByLogin(login);
         if (!u.getEmail().equalsIgnoreCase(r.getEmail()) && repository.existsByEmail(r.getEmail())) {
+            throw new LoginAlreadyExistsException("Такая почта уже используется");
+        }
+        String oldEmail = u.getEmail() == null ? "" : u.getEmail();
+        if (!oldEmail.equalsIgnoreCase(r.getEmail()) && repository.existsByEmail(r.getEmail())) {
             throw new LoginAlreadyExistsException("Такая почта уже используется");
         }
         mapper.updateEntity(u, r);

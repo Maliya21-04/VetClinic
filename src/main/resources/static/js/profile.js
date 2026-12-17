@@ -2,6 +2,18 @@ renderSidebar('profile');
 
 const errorBox = document.getElementById('form-error');
 const byId = (id) => document.getElementById(id);
+const PHOTOS = {
+    SUPERADMIN: 'img/superadmin.svg',
+    ADMIN: 'img/admin.svg',
+    VET: 'img/doctor.svg',
+    USER: 'img/user.svg'
+};
+
+function setPhoto(role) {
+    const img = byId('profile-photo');
+    img.onload = () => { img.style.visibility = 'visible'; };
+    img.src = PHOTOS[role] || PHOTOS.USER;
+}
 
 function fillProfile(u) {
     byId('name').value = u.name || '';
@@ -16,11 +28,7 @@ function fillProfile(u) {
 
     byId('profile-name').textContent = u.name + ' ' + u.surname;
     byId('profile-role').textContent = ROLE_LABELS[u.role] || '';
-    if (u.role === 'VET') {
-        byId('profile-avatar').src = 'img/doctor.svg';
-    } else {
-        byId('profile-avatar').src = 'img/user-avatar.svg';
-    }
+    setPhoto(u.role);
 }
 
 async function loadProfile() {

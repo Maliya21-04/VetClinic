@@ -4,135 +4,132 @@
     <meta charset="UTF-8">
     <title>Расписание - Ветклиника</title>
     <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-page="schedule" data-show-doctor="true" data-role="admin">
 <div class="app-frame">
-    <aside class="sidebar">
-        <div class="logo">
-            <div class="logo-icon-box">🐾</div>
-            <div class="logo-text">Кабинет<strong>Врач</strong></div>
-        </div>
-        <ul class="nav-menu">
-            <li><a href="#" class="nav-item"><img src="img/profile-icon-light.svg" alt="Иконка профиля">Профиль</a></li>
-            <li><a href="#" class="nav-item active"><img src="img/book-icon-dark.svg" alt="Иконка записей">Мои записи</a></li>
-            <li><a href="#" class="nav-item"><img src="img/pets-icon.svg" alt="Иконка питомцев">Питомцы</a></li>
-        </ul>
-        <a href="#" class="logout-btn"><img src="img/exit-icon.svg" alt="Иконка записей">Выйти</a>
-    </aside>
+    <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-content">
         <button class="help-btn">
             <img src="img/info-icon.svg" alt="Иконка информации">
         </button>
-        <h1 class="page-title">Мои записи</h1>
+        <h1 class="page-title">Расписание</h1>
 
         <div class="schedule-layout">
-            <!-- Календарь -->
             <div class="card">
                 <div class="calendar-header">
-                    <div class="calendar-month">Декабрь 2026</div>
+                    <div class="calendar-month" id="calendar-month"></div>
                     <div class="calendar-nav">
-                        <button class="calendar-nav-btn">
+                        <button class="calendar-nav-btn" id="cal-prev">
                             <img src="img/left.svg" alt="Стрелка влево">
                         </button>
-                        <button class="calendar-nav-btn">
+                        <button class="calendar-nav-btn" id="cal-next">
                             <img src="img/right.svg" alt="Стрелка вправо">
                         </button>
                     </div>
                 </div>
 
-                <div class="calendar-grid">
-                    <div class="calendar-day-name">Пн</div>
-                    <div class="calendar-day-name">Вт</div>
-                    <div class="calendar-day-name">Ср</div>
-                    <div class="calendar-day-name">Чт</div>
-                    <div class="calendar-day-name">Пт</div>
-                    <div class="calendar-day-name">Сб</div>
-                    <div class="calendar-day-name">Вс</div>
-
-                    <div class="calendar-cell muted">30</div>
-                    <div class="calendar-cell">1</div>
-                    <div class="calendar-cell">2</div>
-                    <div class="calendar-cell">3</div>
-                    <div class="calendar-cell">4</div>
-                    <div class="calendar-cell">5</div>
-                    <div class="calendar-cell">6</div>
-                    <div class="calendar-cell">7</div>
-                    <div class="calendar-cell">8</div>
-                    <div class="calendar-cell active has-event">9</div>
-                    <div class="calendar-cell has-event">10</div>
-                    <div class="calendar-cell has-event">11</div>
-                    <div class="calendar-cell">12</div>
-                    <div class="calendar-cell">13</div>
-                    <div class="calendar-cell active has-event">14</div>
-                    <div class="calendar-cell">15</div>
-                    <div class="calendar-cell">16</div>
-                    <div class="calendar-cell">17</div>
-                    <div class="calendar-cell">18</div>
-                    <div class="calendar-cell">19</div>
-                    <div class="calendar-cell">20</div>
-                    <div class="calendar-cell">21</div>
-                    <div class="calendar-cell">22</div>
-                    <div class="calendar-cell">23</div>
-                    <div class="calendar-cell">24</div>
-                    <div class="calendar-cell">25</div>
-                    <div class="calendar-cell">26</div>
-                    <div class="calendar-cell">27</div>
-                    <div class="calendar-cell">28</div>
-                    <div class="calendar-cell">29</div>
-                    <div class="calendar-cell">30</div>
-                    <div class="calendar-cell">31</div>
-                    <div class="calendar-cell muted">1</div>
-                    <div class="calendar-cell muted">2</div>
-                    <div class="calendar-cell muted">3</div>
-                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
 
                 <div class="calendar-footer">
-                    <span>● Рабочий день врача</span>
+                    <span>● День с записями</span>
                 </div>
             </div>
 
-            <!-- Список записей -->
             <div class="card">
                 <span class="badge-green">
-                        <img src="img/schedule-icon.svg" alt="Иконка медицинского бокса">
-                        СР · 9 ДЕКАБРЯ
-                    </span>
-                <h2 class="card-title" style="margin: 10px 0;">Мои записи на день</h2>
+                    <img src="img/schedule-icon.svg" alt="Иконка медицинского бокса">
+                    <span id="day-badge"></span>
+                </span>
+                <h2 class="card-title" style="margin: 10px 0;">Записи на день</h2>
 
                 <div class="search-box" style="margin-bottom: 10px;">
-                    <input type="text" placeholder="🔎︎  Поиск по питомцу">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                    </svg>
+                    <input type="text" id="search" placeholder="Поиск по питомцу или владельцу">
                 </div>
 
-                <div class="appointment-item active">
-                    <div class="appt-time">09:30</div>
-                    <div class="appt-info">
-                        <h4>Мята</h4>
-                        <p>Анна Орлова</p>
-                    </div>
-                </div>
-                <div class="appointment-item">
-                    <div class="appt-time">10:45</div>
-                    <div class="appt-info">
-                        <h4>Бублик</h4>
-                        <p>Павел Лебедев</p>
-                    </div>
-                </div>
-                <div class="appointment-item">
-                    <div class="appt-time">12:15</div>
-                    <div class="appt-info">
-                        <h4>Тося</h4>
-                        <p>Елена Сафронова</p>
-                    </div>
+                <button class="btn-primary" id="btn-add" style="width: 100%; margin-bottom: 10px;">Добавить запись</button>
+                <div id="appointment-list"></div>
+
+                <div class="appt-actions">
+                    <button class="btn-light-green" id="btn-done">Завершить</button>
+                    <button class="btn-light-green" id="btn-restore">Вернуть</button>
+                    <button class="btn-light-red" id="btn-cancel">Отменить</button>
                 </div>
             </div>
         </div>
 
         <footer class="page-footer">
             <span>Личный кабинет ветклиники Мурчатели</span>
-            <span class="footer-page-num">Раздел 02 / 03</span>
+            <span class="footer-page-num">Раздел 03 / 05</span>
         </footer>
     </main>
 </div>
+
+<div id="appt-modal">
+    <div class="ap-modal" role="dialog" aria-labelledby="ap-title">
+        <div class="ap-top">
+            <div class="ap-eyebrow-wrap">
+                <span class="ap-eyebrow">АДМИНИСТРАТОР</span>
+                <span class="ap-line"></span>
+            </div>
+            <button type="button" class="ap-close" id="ap-close-x" aria-label="Закрыть">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <h1 class="ap-title" id="ap-title">Добавить запись</h1>
+        <p class="ap-subtitle" id="ap-subtitle">Выберите питомца, врача и удобное время.</p>
+
+        <form id="ap-form" novalidate>
+            <div class="ap-grid">
+                <div class="ap-field">
+                    <label for="ap-pet">Питомец</label>
+                    <div class="ap-select"><select id="ap-pet"></select></div>
+                </div>
+                <div class="ap-field">
+                    <label for="ap-doctor">Врач</label>
+                    <div class="ap-select"><select id="ap-doctor"></select></div>
+                </div>
+                <div class="ap-field">
+                    <label for="ap-date">Дата</label>
+                    <div class="ap-select"><select id="ap-date" disabled></select></div>
+                </div>
+                <div class="ap-field">
+                    <label for="ap-time">Время</label>
+                    <div class="ap-select"><select id="ap-time" disabled></select></div>
+                </div>
+            </div>
+
+            <div class="ap-info">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M8 7.2V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="8" cy="5" r="0.8" fill="currentColor"/>
+                </svg>
+                <span id="ap-info-text">Время появится после выбора врача и даты.</span>
+            </div>
+
+            <p class="form-error" id="ap-error"></p>
+
+            <div class="ap-divider"></div>
+            <div class="ap-actions">
+                <button type="button" class="ap-btn ap-btn-cancel" id="ap-cancel">Отмена</button>
+                <button type="submit" class="ap-btn ap-btn-submit" id="ap-submit">Добавить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/about.js"></script>
+<script src="js/appointments.js"></script>
+<script src="js/appointment-form.js"></script>
 </body>
 </html>

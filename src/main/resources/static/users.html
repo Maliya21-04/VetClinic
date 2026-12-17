@@ -10,21 +10,17 @@
     <aside class="sidebar" id="sidebar"></aside>
 
     <main class="main-content">
-        <button class="help-btn"><img src="img/info-icon.svg" alt="Иконка информации"></button>
+            <button class="help-btn"><img src="img/info-icon.svg" alt="Иконка информации"></button>
         <h1 class="page-title">Пользователи</h1>
 
         <div class="table-header">
             <div style="display:flex; gap:10px; align-items:center;">
                 <div class="search-box" style="margin-bottom: 0; width: 300px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                    </svg>
                     <input type="text" id="search" placeholder="Поиск по имени, логину или почте">
                 </div>
-                <select id="role-filter" class="form-control" style="width: 180px;">
-                    <option value="">Все роли</option>
-                    <option value="SUPERADMIN">Суперадмин</option>
-                    <option value="ADMIN">Админ</option>
-                    <option value="VET">Врач</option>
-                    <option value="USER">Пользователь</option>
-                </select>
             </div>
             <div class="action-buttons">
                 <button class="btn-primary" id="btn-add">
@@ -104,7 +100,7 @@
                 <input type="password" id="f-password" placeholder="Не менее 8 символов">
             </div>
 
-            <div class="auth-form-group" style="margin-bottom: 24px;">
+            <div class="auth-form-group" style="margin-bottom: 12px;">
                 <label>Роль</label>
                 <div class="radio-group">
                     <label class="radio-btn">
@@ -123,7 +119,7 @@
 
             <div class="modal-footer-buttons">
                 <button type="button" class="btn-modal-close" id="dialog-cancel">Отмена</button>
-                <button type="submit" class="btn-submit" style="margin-top: 0; width: auto; padding: 12px 32px;">Сохранить</button>
+                <button type="submit" class="btn-submit">Сохранить</button>
             </div>
         </form>
     </div>
@@ -131,6 +127,7 @@
 
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/about.js"></script>
 <script src="js/users.js"></script>
 </body>
 </html>

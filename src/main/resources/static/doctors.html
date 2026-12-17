@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Врачи - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <button class="help-btn"><img src="img/info-icon.svg" alt="Иконка информации"></button>
+        <h1 class="page-title">Врачи</h1>
+
+        <div class="table-header">
+            <div class="search-box" style="margin-bottom: 0; width: 350px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input type="text" id="search" placeholder="Поиск по имени, логину, телефону или почте">
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th data-sort="name">Врач <span class="sort-icon"></span></th>
+                    <th data-sort="login">Логин <span class="sort-icon"></span></th>
+                    <th data-sort="phone">Телефон <span class="sort-icon"></span></th>
+                    <th data-sort="email">Почта <span class="sort-icon"></span></th>
+                </tr>
+                </thead>
+                <tbody id="doctors-body"></tbody>
+            </table>
+            <div class="table-footer-text" id="table-count"></div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 04 / 05</span>
+        </footer>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/about.js"></script>
+<script src="js/doctors.js"></script>
+</body>
+</html>

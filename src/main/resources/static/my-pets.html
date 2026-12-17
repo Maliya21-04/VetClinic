@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои питомцы - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="myPets" data-role="user">
+<div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <button class="help-btn"><img src="img/info-icon.svg" alt="Иконка информации"></button>
+        <h1 class="page-title">Мои питомцы</h1>
+
+        <div class="table-header">
+            <div class="search-box" style="margin-bottom: 0; width: 350px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input type="text" id="search" placeholder="Поиск по кличке, виду, породе">
+            </div>
+            <div class="action-buttons">
+                <button class="btn-primary" id="btn-add">
+                    <img src="img/plus-icon.svg">Добавить питомца</button>
+                <button class="btn-light-green" id="btn-edit">
+                    <img src="img/pen-icon.svg">Изменить</button>
+                <button class="btn-light-red" id="btn-delete">
+                    <img src="img/trashcan-icon.svg">Удалить</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th data-sort="name">Кличка <span class="sort-icon"></span></th>
+                    <th data-sort="species">Вид <span class="sort-icon"></span></th>
+                    <th data-sort="breed">Порода <span class="sort-icon"></span></th>
+                    <th data-sort="birthDate">Дата рождения <span class="sort-icon"></span></th>
+                </tr>
+                </thead>
+                <tbody id="pets-body"></tbody>
+            </table>
+            <div class="table-footer-text" id="table-count"></div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 03 / 03</span>
+        </footer>
+    </main>
+</div>
+
+<div class="modal-overlay" id="pet-dialog">
+    <div class="modal-window" style="max-width: 580px; padding: 32px;">
+        <div class="modal-header">
+            <div class="modal-header-top">
+                <div class="modal-badge">ВЛАДЕЛЕЦ<div class="modal-badge-line"></div></div>
+                <button type="button" class="modal-close" id="dialog-close-x">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <h2 class="modal-title" id="dialog-title">Добавить питомца</h2>
+            <p class="modal-subtitle" id="dialog-subtitle">Заполните карточку животного.</p>
+        </div>
+
+        <form class="modal-form" id="pet-form" novalidate>
+            <div class="form-grid">
+                <div class="auth-form-group">
+                    <label for="pet-name">Кличка</label>
+                    <input type="text" id="pet-name" placeholder="Введите кличку">
+                </div>
+                <div class="auth-form-group">
+                    <label for="pet-species">Вид</label>
+                    <input type="text" id="pet-species" list="species-list" placeholder="Кошка, собака...">
+                    <datalist id="species-list">
+                        <option value="Кошка"><option value="Собака"><option value="Грызун">
+                        <option value="Птица"><option value="Рептилия">
+                    </datalist>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="auth-form-group">
+                    <label for="pet-breed">Порода</label>
+                    <input type="text" id="pet-breed" placeholder="Необязательно">
+                </div>
+                <div class="auth-form-group">
+                    <label for="pet-birth">Дата рождения</label>
+                    <input type="date" id="pet-birth">
+                </div>
+            </div>
+            <div class="auth-form-group" style="margin-bottom: 12px;">
+                <label>Пол</label>
+                <div class="radio-group">
+                    <label class="radio-btn"><input type="radio" name="pet-gender" value="MALE"> Самец</label>
+                    <label class="radio-btn"><input type="radio" name="pet-gender" value="FEMALE"> Самка</label>
+                </div>
+            </div>
+
+            <p class="form-error" id="dialog-error"></p>
+
+            <div class="modal-footer-buttons">
+                <button type="submit" class="btn-submit">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/about.js"></script>
+<script src="js/manage-pets.js"></script>
+</body>
+</html>

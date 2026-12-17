@@ -32,6 +32,11 @@ public class SecurityConfiguration {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/api/v1/pets/**").permitAll()
+                        .requestMatchers("/api/v1/doctors/**").permitAll()
+                        .requestMatchers("/api/v1/clients/**").permitAll()
+                        .requestMatchers("/api/v1/schedule/**").permitAll()
+                        .requestMatchers("/api/v1/appointments/**").permitAll()
                         .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/img/**").permitAll()
                         .requestMatchers("/error", "/favicon.ico").permitAll()
                         .anyRequest().authenticated())

@@ -45,4 +45,12 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(new AppError(409, "Операция невозможна: есть связанные данные"));
     }
+
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public org.springframework.http.ResponseEntity<java.util.Map<String, String>> handleStatus(
+            org.springframework.web.server.ResponseStatusException ex) {
+        String text = ex.getReason() == null ? "Ошибка запроса" : ex.getReason();
+        return org.springframework.http.ResponseEntity.status(ex.getStatusCode())
+                .body(java.util.Map.of("message", text));
+    }
 }

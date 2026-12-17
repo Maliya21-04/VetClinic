@@ -1,25 +1,31 @@
 package com.example.clinic.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-import java.time.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
-@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"doctor_id", "work_date"}))
+@Table(name = "schedule")
 @Getter @Setter @NoArgsConstructor
 public class Schedule {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "doctor_id")
     private AppUser doctor;
 
-    @Column(nullable = false)
+    @Column(name = "work_date")
     private LocalDate workDate;
 
-    @Column(nullable = false)
+    @Column(name = "start_time")
     private LocalTime startTime;
 
-    @Column(nullable = false)
+    @Column(name = "end_time")
     private LocalTime endTime;
 }

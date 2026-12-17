@@ -13,14 +13,24 @@ const MENU = {
     appointments: { href: 'appointments.html', label: 'Мои записи',
                icon: 'book-icon.svg', iconActive: 'book-icon-dark.svg' },
     pets: { href: 'pets.html', label: 'Питомцы',
-               icon: 'pets-icon.svg', iconActive: 'pets-icon-dark.svg' }
+               icon: 'pets-icon.svg', iconActive: 'pets-icon-dark.svg' },
+    doctors: { href: 'doctors.html', label: 'Врачи',
+                      icon: 'doctors-icon.svg', iconActive: 'doctors-icon-dark.svg' },
+    schedule: { href: 'schedule.html', label: 'Расписание',
+                    icon: 'book-icon.svg', iconActive: 'book-icon-dark.svg' },
+    clients:  { href: 'clients.html', label: 'Клиенты',
+                    icon: 'users-icon.svg', iconActive: 'users-icon-dark.svg' },
+    myAppointments: { href: 'my-appointments.html', label: 'Мои записи',
+                          icon: 'book-icon.svg', iconActive: 'book-icon-dark.svg' },
+    myPets: { href: 'my-pets.html', label: 'Мои питомцы',
+                  icon: 'pets-icon.svg', iconActive: 'pets-icon-dark.svg' }
 };
 
 const ROLE_MENU = {
     VET: ['profile', 'appointments', 'pets'],
     SUPERADMIN: ['profile', 'users'],
-    ADMIN: ['profile'],
-    USER: ['profile']
+    ADMIN: ['profile', 'pets', 'schedule', 'doctors', 'clients'],
+    USER: ['profile', 'myAppointments', 'myPets']
 };
 
 function renderSidebar(page) {

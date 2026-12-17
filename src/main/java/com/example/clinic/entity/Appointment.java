@@ -1,31 +1,38 @@
 package com.example.clinic.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-import java.time.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
-@Table(uniqueConstraints = @UniqueConstraint(
-        columnNames = {"doctor_id", "appointment_date", "appointment_time"}))
+@Table(name = "appointment")
 @Getter @Setter @NoArgsConstructor
 public class Appointment {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "pet_id")
     private Pet pet;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "doctor_id")
     private AppUser doctor;
 
-    @Column(nullable = false)
+    @Column(name = "appointment_date")
     private LocalDate appointmentDate;
 
-    @Column(nullable = false)
+    @Column(name = "appointment_time")
     private LocalTime appointmentTime;
 
-    @Enumerated(EnumType.STRING)
-    private AppointmentStatus status = AppointmentStatus.PENDING;
+    private String status;
 
+    @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 }

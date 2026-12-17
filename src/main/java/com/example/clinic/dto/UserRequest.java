@@ -10,7 +10,7 @@ import java.time.LocalDate;
 public class UserRequest {
     @NotBlank @Size(min = 3, max = 50) private String login;
     @NotBlank @Size(min = 6, max = 100) private String password;
-    @NotBlank @Email private String email;
+    @Email private String email;
     @NotBlank private String name;
     @NotBlank private String surname;
     @Past @JsonProperty("birth_date") private LocalDate birthDate;

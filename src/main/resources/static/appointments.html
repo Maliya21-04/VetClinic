@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои записи - Ветклиника</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-frame">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+        <button class="help-btn">
+            <img src="img/info-icon.svg" alt="Иконка информации">
+        </button>
+        <h1 class="page-title">Мои записи</h1>
+
+        <div class="schedule-layout">
+            <div class="card">
+                <div class="calendar-header">
+                    <div class="calendar-month" id="calendar-month"></div>
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn" id="cal-prev">
+                            <img src="img/left.svg" alt="Стрелка влево">
+                        </button>
+                        <button class="calendar-nav-btn" id="cal-next">
+                            <img src="img/right.svg" alt="Стрелка вправо">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <div class="calendar-footer">
+                    <span>● День с записями</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge-green">
+                    <img src="img/schedule-icon.svg" alt="Иконка медицинского бокса">
+                    <span id="day-badge"></span>
+                </span>
+                <h2 class="card-title" style="margin: 10px 0;">Мои записи на день</h2>
+
+                <div class="search-box" style="margin-bottom: 10px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                    </svg>
+                    <input type="text" id="search" placeholder="Поиск по питомцу или владельцу">
+                </div>
+
+                <div id="appointment-list"></div>
+
+                <div class="appt-actions">
+                    <button class="btn-light-green" id="btn-done">Завершить</button>
+                    <button class="btn-light-green" id="btn-restore">Вернуть</button>
+                    <button class="btn-light-red" id="btn-cancel">Отменить</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <span>Личный кабинет ветклиники Мурчатели</span>
+            <span class="footer-page-num">Раздел 02 / 03</span>
+        </footer>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/about.js"></script>
+<script src="js/appointments.js"></script>
+</body>
+</html>

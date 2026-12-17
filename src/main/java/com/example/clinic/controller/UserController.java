@@ -37,8 +37,8 @@ public class UserController {
 
     @PutMapping("/{id}")
     public UserResponse update(@PathVariable Long id,
-                               @Valid @RequestBody UserUpdateRequest request) {
-        return userService.update(id, request);
+                               @Valid @RequestBody UserAdminUpdateRequest request) {
+        return userService.updateByAdmin(id, request);
     }
 
     @PatchMapping("/{id}/role")
