@@ -14,6 +14,8 @@ const MENU = {
                icon: 'book-icon.svg', iconActive: 'book-icon-dark.svg' },
     pets: { href: 'pets.html', label: 'Питомцы',
                icon: 'pets-icon.svg', iconActive: 'pets-icon-dark.svg' },
+    managePets: { href: 'manage-pets.html', label: 'Питомцы',
+                   icon: 'pets-icon.svg', iconActive: 'pets-icon-dark.svg' },
     doctors: { href: 'doctors.html', label: 'Врачи',
                       icon: 'doctors-icon.svg', iconActive: 'doctors-icon-dark.svg' },
     schedule: { href: 'schedule.html', label: 'Расписание',
@@ -29,7 +31,7 @@ const MENU = {
 const ROLE_MENU = {
     VET: ['profile', 'appointments', 'pets'],
     SUPERADMIN: ['profile', 'users'],
-    ADMIN: ['profile', 'pets', 'schedule', 'doctors', 'clients'],
+    ADMIN: ['profile', 'managePets', 'schedule', 'doctors', 'clients'],
     USER: ['profile', 'myAppointments', 'myPets']
 };
 

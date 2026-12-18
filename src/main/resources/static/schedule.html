@@ -51,6 +51,7 @@
                     <input type="text" id="search" placeholder="Поиск по питомцу или владельцу">
                 </div>
 
+                <button class="btn-light-green" id="btn-workdays">Рабочие дни</button>
                 <button class="btn-primary" id="btn-add" style="width: 100%; margin-bottom: 10px;">Добавить запись</button>
                 <div id="appointment-list"></div>
 
@@ -126,10 +127,43 @@
     </div>
 </div>
 
+<div class="wd-overlay" id="wd-modal">
+    <form class="wd-dialog" id="wd-form">
+        <button type="button" class="wd-x" id="wd-close">&times;</button>
+        <h2>Рабочие дни врача</h2>
+        <p class="wd-sub">Слоты по 30 минут создаются автоматически.</p>
+        <label>Врач<select id="wd-doctor"></select></label>
+        <div class="wd-row">
+            <label>С даты<input type="date" id="wd-from"></label>
+            <label>По дату<input type="date" id="wd-to"></label>
+        </div>
+        <div class="wd-days" id="wd-days">
+            <label><input type="checkbox" value="1" checked> Пн</label>
+            <label><input type="checkbox" value="2" checked> Вт</label>
+            <label><input type="checkbox" value="3" checked> Ср</label>
+            <label><input type="checkbox" value="4" checked> Чт</label>
+            <label><input type="checkbox" value="5" checked> Пт</label>
+            <label><input type="checkbox" value="6"> Сб</label>
+            <label><input type="checkbox" value="7"> Вс</label>
+        </div>
+        <div class="wd-row">
+            <label>Время с<input type="time" id="wd-start" value="09:00" step="1800"></label>
+            <label>по<input type="time" id="wd-end" value="18:00" step="1800"></label>
+        </div>
+        <div class="wd-error" id="wd-error"></div>
+        <div class="wd-actions">
+            <button type="button" class="wd-clear" id="wd-clear">Снять дни</button>
+            <button type="submit" class="wd-save">Сохранить</button>
+        </div>
+    </form>
+</div>
+<script src="js/workdays.js"></script>
+
 <script src="js/api.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/about.js"></script>
 <script src="js/appointments.js"></script>
 <script src="js/appointment-form.js"></script>
+<script src="js/workdays.js"></script>
 </body>
 </html>

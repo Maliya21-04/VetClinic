@@ -1,5 +1,9 @@
 const API = '/api/v1';
 
+function goError(code) {
+    location.href = '/error.html?code=' + code;
+}
+
 const Auth = {
     save(data) {
         localStorage.setItem('token', data.token);
@@ -29,32 +33,35 @@ async function api(path, options = {}) {
     const headers = { 'Content-Type': 'application/json' };
     if (Auth.token()) headers['Authorization'] = 'Bearer ' + Auth.token();
 
-    let response;
+    let res;
     try {
-        response = await fetch(API + path, { ...options, headers });
+        res = await fetch(API + path, {
+            ...options,
+            headers: { ...headers, ...(options.headers || {}) }
+        });
     } catch (e) {
-        showToast('Нет связи с сервером. Попробуйте позже.');
+        goError('offline');
         throw new Error('Нет связи с сервером');
     }
 
-    if (response.status === 401 && !path.startsWith('/auth/')) {
-        Auth.logout();
-        throw new Error('Сессия истекла. Войдите заново.');
+    if (res.status === 403 || res.status >= 500) {
+        goError(res.status);
+        throw new Error('Ошибка ' + res.status);
     }
-    if (response.status >= 500) {
-        location.href = 'error.html';
-        throw new Error('Ошибка сервера');
+
+    if (res.status === 401 && Auth.token()) {
+        Auth.logout();
+        throw new Error('Необходимо войти в систему');
     }
 
     let body = null;
-    const text = await response.text();
+    const text = await res.text();
     if (text) {
         try { body = JSON.parse(text); } catch (e) { body = null; }
     }
 
-    if (!response.ok) {
-        const message = (body && body.message)
-            || (response.status === 403 ? 'Недостаточно прав для этого действия' : 'Произошла ошибка');
+    if (!res.ok) {
+        const message = (body && body.message) || 'Произошла ошибка';
         throw new Error(message);
     }
     return body;

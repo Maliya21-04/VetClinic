@@ -2,28 +2,56 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Ошибка 500 - Ветклиника</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ошибка - Ветклиника</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="error-body">
 
 <div class="error-frame">
-    <!-- ДЕКОРАТИВНЫЙ УГОЛОК СВЕРХУ -->
     <div class="error-decor-top"></div>
 
-    <!-- ЛЕВАЯ ЧАСТЬ (ТЕКСТ) -->
     <div class="error-left">
-        <div class="error-badge">500 / ОШИБКА СЕРВЕРА</div>
-        <h1 class="error-title">Упс, мы всё<br>сломали!</h1>
-        <p class="error-desc">Котики добрались до серверной и запутались в проводах. Пока распутываем, можно выйти и попробовать зайти позже.</p>
-        <button class="btn-error">Выйти</button>
+        <div class="error-badge" id="err-badge"></div>
+        <h1 class="error-title" id="err-title"></h1>
+        <p class="error-desc" id="err-desc"></p>
+        <button class="btn-error" id="err-btn"></button>
     </div>
 
-    <!-- ПРАВАЯ ЧАСТЬ (КАРТИНКА) -->
     <div class="error-right">
-        <img src="img/cats-error.svg" alt="Страница ошибки">
+        <img src="/img/cats-error.svg" alt="Страница ошибки">
     </div>
 </div>
 
+<script>
+    const ERRORS = {
+        400: ['400 / НЕВЕРНЫЙ ЗАПРОС', 'Что-то<br>пошло не так', 'Запрос составлен неверно. Вернитесь назад и проверьте введенные данные.', 'back'],
+        401: ['401 / ТРЕБУЕТСЯ ВХОД', 'Нужно<br>войти заново', 'Сессия закончилась или вы еще не вошли в систему. Войдите, чтобы продолжить.', 'login'],
+        403: ['403 / ДОСТУП ЗАПРЕЩЕН', 'Сюда<br>нельзя', 'У вашей роли нет прав на этот раздел или действие. Вернитесь назад.', 'back'],
+        404: ['404 / НЕ НАЙДЕНО', 'Котики спрятали<br>эту страницу', 'Такой страницы нет. Возможно, адрес набран с ошибкой или раздел перенесен.', 'home'],
+        409: ['409 / КОНФЛИКТ ДАННЫХ', 'Так<br>не получится', 'Действие противоречит существующим данным. Вернитесь назад и проверьте введенные значения.', 'back'],
+        500: ['500 / ОШИБКА СЕРВЕРА', 'Упс, мы всё<br>сломали!', 'Котики добрались до серверной и запутались в проводах. Пока распутываем, можно выйти и попробовать зайти позже.', 'login'],
+        503: ['503 / СЕРВЕР НЕДОСТУПЕН', 'Мы скоро<br>вернемся', 'Сервер временно не отвечает. Подождите немного и обновите страницу.', 'reload'],
+        offline: ['НЕТ СВЯЗИ С СЕРВЕРОМ', 'Связь<br>потерялась', 'Не удалось связаться с сервером. Проверьте подключение и попробуйте еще раз.', 'reload']
+    };
+    const BUTTONS = {
+        back: ['Назад', () => (history.length > 1 ? history.back() : (location.href = '/profile.html'))],
+        home: ['На главную', () => (location.href = '/profile.html')],
+        reload: ['Повторить', () => (location.href = document.referrer || '/profile.html')],
+        login: ['Выйти', () => { localStorage.clear(); sessionStorage.clear(); location.href = '/login.html'; }]
+    };
+
+    const raw = new URLSearchParams(location.search).get('code') || '500';
+    const code = ERRORS[raw] ? raw : (Number(raw) >= 500 ? '500' : (Number(raw) >= 400 ? '400' : '500'));
+    const [badge, title, desc, action] = ERRORS[code];
+
+    document.title = (Number.isNaN(Number(code)) ? 'Ошибка' : 'Ошибка ' + code) + ' - Ветклиника';
+    document.getElementById('err-badge').textContent = badge;
+    document.getElementById('err-title').innerHTML = title;
+    document.getElementById('err-desc').textContent = desc;
+    const btn = document.getElementById('err-btn');
+    btn.textContent = BUTTONS[action][0];
+    btn.addEventListener('click', BUTTONS[action][1]);
+</script>
 </body>
 </html>

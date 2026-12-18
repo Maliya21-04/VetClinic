@@ -103,14 +103,19 @@ function selectedPet() {
     return pet;
 }
 
-byId('btn-add').addEventListener('click', () => openDialog(null));
-byId('btn-edit').addEventListener('click', () => {
+function on(id, event, handler) {
+    const el = byId(id);
+    if (el) el.addEventListener(event, handler);
+}
+
+on('btn-add', 'click', () => openDialog(null));
+on('btn-edit', 'click', () => {
     const pet = selectedPet();
     if (pet) openDialog(pet);
 });
-byId('dialog-cancel').addEventListener('click', closeDialog);
-byId('dialog-close-x').addEventListener('click', closeDialog);
-byId('pet-dialog').addEventListener('click', (e) => {
+on('dialog-cancel', 'click', closeDialog);
+on('dialog-close-x', 'click', closeDialog);
+on('pet-dialog', 'click', (e) => {
     if (e.target.id === 'pet-dialog') closeDialog();
 });
 

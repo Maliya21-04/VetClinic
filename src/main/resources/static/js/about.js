@@ -7,8 +7,8 @@
         email: '242123@edu.fa.ru',
         phone: '8 977 969-31-04',
         experience: 'Серверная часть проекта написана на Java 21 с использованием Spring Boot, Spring Data JPA и Hibernate. Для аутентификации применены Spring Security и JWT, данные хранятся в PostgreSQL. Клиентская часть выполнена на HTML, CSS и JavaScript и работает с сервером через REST API.',
-        start: '[дата начала]',
-        end: '[дата завершения]'
+        start: '21/11/2026',
+        end: '17/12/2026'
     };
 
     const row = (label, value) =>

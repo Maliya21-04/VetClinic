@@ -1,6 +1,8 @@
 package com.example.clinic.controller;
 
+import com.example.clinic.dto.WorkDaysRequest;
 import com.example.clinic.service.ScheduleService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
@@ -27,5 +29,15 @@ public class ScheduleController {
                                      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         List<String> slots = scheduleService.freeSlots(doctorId, date);
         return Map.of("response", slots);
+    }
+
+    @PostMapping("/work-days")
+    public Map<String, Integer> setWorkDays(@Valid @RequestBody WorkDaysRequest request) {
+        return Map.of("count", scheduleService.setWorkDays(request));
+    }
+
+    @PostMapping("/work-days/clear")
+    public Map<String, Integer> clearWorkDays(@Valid @RequestBody WorkDaysRequest request) {
+        return Map.of("count", scheduleService.clearWorkDays(request));
     }
 }
